@@ -141,3 +141,9 @@ shared
 https://img2.ad.ua/imgs/tcd/0257_pic/MA-33121_1.JPG?46154166
 https://img2.ad.ua/imgs/tcd-pic/0257_pic/MA-33121_1.JPG?46154166
 https://img2.ad.ua/imgs/tcd-pic/0257_pic/MA-33121_1.JPG?46154166
+
+нужно сделать 
+1) админку
+2) добавление в мои желания
+3) заполнить футер
+4) 

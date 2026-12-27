@@ -1,5 +1,5 @@
 export const locales = ['uk', 'en', 'ru'] as const;
-const backendHost = process.env.NEXT_PUBLIC_BACKEND_HOST;
+const backendHost = process.env.NEXT_PUBLIC_BACKEND_HOST!;
 
 if (!backendHost) {
   throw new Error("NEXT_PUBLIC_BACKEND_HOST is not defined");
