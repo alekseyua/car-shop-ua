@@ -1,7 +1,7 @@
 // ./src/features / auth - by - email /
 // ├── api
 // │   ├── api.ts
-import { api, ApiResult } from "@/src/shared/api/client";
+import { api } from "@/src/shared/api/client";
 import { useAuthStore } from "../model/auth.store";
 import { AuthResponse, LoginDTO, RegisterDTO, UserDTO } from "./auth.dto";
 import { syncCartAfterLogin } from "../../cart/model/action-sync-cart";
@@ -14,32 +14,9 @@ export const registerUserByEmail = async (dto: RegisterDTO) => {
             skipAuth: true,
         });
         if (!result.ok) {
-            // result.error доступен здесь
             throw new Error(result.error);
         }
-
         const { data } = result;
-        const res = await api<UserDTO>("/users/me", {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${data.accessToken}`,
-          },
-          skipAuth: true,
-        });
-
-        if (!res.ok) {
-          throw new Error(
-            res.error ?? "Не удалось получить данные пользователя",
-          );
-        }
-
-        const user = res.data;
-        useAuthStore.getState().setAuth(
-            user,
-            data.accessToken,
-        );
-        
-        await syncCartAfterLogin();
         return data;
     } catch (error) {
         throw error;
@@ -47,7 +24,7 @@ export const registerUserByEmail = async (dto: RegisterDTO) => {
 
 };
 
-export const loginUserbyEmail = async (dto: LoginDTO) => {
+export const loginUserByEmail = async (dto: LoginDTO) => {
     try {
         const result = await api<AuthResponse>("/auth/login", {
             method: "POST",
@@ -62,13 +39,13 @@ export const loginUserbyEmail = async (dto: LoginDTO) => {
 
         const { data } = result;
         
-        // console.log("loginUserbyEmail data:", data);
+        // console.log("loginUserByEmail data:", data);
         
         useAuthStore.getState().setAuth(data.user as UserDTO, data.accessToken);
         await syncCartAfterLogin();
     }
     catch (error) {
-        console.log("Error in loginUserbyEmail:", error);
+        console.log("Error in loginUserByEmail:", error);
         throw error;
     }
 }

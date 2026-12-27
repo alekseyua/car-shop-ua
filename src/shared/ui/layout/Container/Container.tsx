@@ -3,6 +3,7 @@ type ContainerProps = {
   className?: string;
   size?: "sm" | "md" | "lg" | "xl";
   noPadding?: boolean;
+  minHeightFull?: boolean;
 };
 
 const sizes = {
@@ -17,12 +18,14 @@ export const Container: React.FC<ContainerProps> = ({
   className = "",
   size = "xl",
   noPadding,
+  minHeightFull,
 }: ContainerProps) => {
   return (
     <div
       className={`
                 max-w-4xl mx-auto
                 ${noPadding ? "" : "p-2 sm:p-4"}
+                ${minHeightFull? "min-h-[calc(100vh-240px)]" : ""}
                 ${className}
             `}
       style={{

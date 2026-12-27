@@ -4,8 +4,9 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import { getMe, loginRegistrationByGoogle, loginUserbyEmail, registerUserByEmail } from "../api/auth.api";
+import { getMe, loginRegistrationByGoogle, loginUserByEmail, registerUserByEmail } from "../api/auth.api";
 import { useRouter, useSearchParams } from "@/src/i18n/navigation";
+import { ResendEmailButton } from "../../email-verification/ui/resend-email-button";
 
 const AuthByEmail = () => {
     const [isLogin, setIsLogin] = useState(true);
@@ -21,14 +22,14 @@ const AuthByEmail = () => {
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
-
+    const [registrationEmail, setRegistrationEmail] = useState<string | null>(null);
 
     const errorSearchParams = searchParams.get("error");
 
     const errorMessages: Record<string, string> = {
       GOOGLE_EMAIL_ALREADY_EXISTS:
         "Обліковий запис з цією електронною поштою вже існує. Увійдіть через email та пароль, потім прив'яжіть Google у налаштуваннях профілю.",
-
+      ACCOUNT_BLOCKED: "Ваш обліковий запис заблоковано.",
       GOOGLE_AUTH_FAILED: "Не вдалося увійти через Google. Спробуйте ще раз.",
     };
 
@@ -49,24 +50,22 @@ const AuthByEmail = () => {
             setLoading(true);
 
             if (isLogin) {
-                // try{
-                    await loginUserbyEmail({
-                        email,
-                        password,
-                    });
-                // } catch (error) {
-                //     console.log("Login error:", error);
-                //     setError("Помилка авторизації: " + (error instanceof Error ? error.message : String(error)));
-                // }
+              await loginUserByEmail({
+                  email,
+                  password,
+              });
+              router.push("/");
+
             } else {
-                await registerUserByEmail({
+                const res = await registerUserByEmail({
                     email,
                     phone,
                     password,
                 }); 
+                console.log({res})
+                setRegistrationEmail(email);
             }
 
-            router.push("/");
         } catch(error: unknown) {
             // console.log("Login error:", error, error instanceof Error);
             const msgAuth = "Помилка авторизації ";
@@ -110,6 +109,41 @@ const AuthByEmail = () => {
       router.replace("/login", { scroll: false });
     }, [errorSearchParams]);
 
+    if (registrationEmail) {
+      return (
+        <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+          <div className="w-full max-w-md rounded-lg bg-white p-8 text-center shadow-md">
+            <div className="mb-5 text-5xl">📩</div>
+
+            <h1 className="mb-3 text-2xl font-bold text-black">
+              Перевірте свою пошту
+            </h1>
+
+            <p className="mb-4 text-gray-600">
+              Ми надіслали лист із посиланням для підтвердження на:
+            </p>
+
+            <p className="mb-6 font-semibold text-black">{registrationEmail}</p>
+
+            <p className="text-sm text-gray-500 mb-4">
+              Перейдіть за посиланням у листі, щоб завершити реєстрацію. Якщо
+              листа немає, перевірте папку «Спам».
+            </p>
+            <ResendEmailButton email={registrationEmail} />
+
+            <button
+              onClick={() => {
+                setRegistrationEmail(null);
+                setIsLogin(!isLogin);
+              }}
+              className="mt-6 w-full rounded-md bg-red-600 py-3 text-white hover:bg-red-700 cursor-pointer"
+            >
+              Повернутися до входу
+            </button>
+          </div>
+        </div>
+      );
+    }
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
         <div className="w-full max-w-md bg-white rounded-lg shadow-md p-8">

@@ -3,6 +3,7 @@ import {
   BreadcrumbItem,
   useBreadcrumbStore,
 } from "@/src/shared/stores/breadcrumbs/breadcrumbs.store";
+import { Container } from "@/src/shared/ui/layout/Container/Container";
 import { DeliveryPayContent } from "@/src/widgets/info/delivery-pay/ui/DeliveryPayContent";
 import { DeliveryPaySidebar } from "@/src/widgets/info/delivery-pay/ui/DeliveryPaySidebar";
 import { useEffect } from "react";
@@ -20,7 +21,7 @@ export default function DeliveryPaymentPage() {
     return () => resetBreadcrumbItems();
   }, [setBreadcrumbItems, resetBreadcrumbItems]);
   return (
-    <div className="p-3 sm:p-4">
+    <Container className="bg-white" minHeightFull>
       <h1 className="text-lg font-bold sm:text-xl">Отримання і оплата</h1>
 
       <div className="mt-4 grid w-full grid-cols-1 gap-4 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[320px_minmax(0,1fr)]">
@@ -32,6 +33,6 @@ export default function DeliveryPaymentPage() {
           <DeliveryPayContent />
         </main>
       </div>
-    </div>
+    </Container>
   );
 }
